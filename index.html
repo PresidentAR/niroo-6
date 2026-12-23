@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ورزش و نیرو — علوم پایه ششم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;
+  --surface:#F8FAFC;
+  --border:#E2E8F0;
+  --border-dark:#CBD5E1;
+  --text:#0F172A;
+  --muted:#64748B;
+  --green:#58CC02;
+  --green-dark:#46A302;
+  --green-soft:#DCFCE7;
+  --green-text:#166534;
+  --teal:#0D9488;
+  --teal-dark:#0F766E;
+  --teal-soft:#CCFBF1;
+  --teal-text:#115E59;
+  --orange:#F97316;
+  --orange-dark:#EA580C;
+  --orange-soft:#FFEDD5;
+  --blue:#2563EB;
+  --blue-dark:#1D4ED8;
+  --blue-soft:#DBEAFE;
+  --emerald:#10B981;
+  --amber:#F59E0B;
+  --amber-dark:#D97706;
+  --amber-soft:#FEF3C7;
+  --amber-text:#92400E;
+  --red:#FF4B4B;
+  --red-dark:#EA2B2B;
+  --red-soft:#FFE4E6;
+  --red-text:#9F1239;
+  --purple:#7C3AED;
+  --purple-soft:#EDE9FE;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100dvh;background:var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,system-ui,sans-serif;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;overflow-x:hidden}
+button,input{font:inherit;touch-action:manipulation}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.shell{max-width:480px;min-height:100dvh;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+
+/* Chunky 3D buttons */
+.btn3d{
+  width:100%;min-height:52px;padding:12px 20px;border-radius:16px;border:0;
+  border-bottom:4px solid var(--green-dark);background:var(--green);color:#fff;
+  font-size:17px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:transform .06s ease,border-bottom-width .06s ease,opacity .15s,background-color .15s;
+}
+.btn3d:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+.btn3d:disabled{background:#E2E8F0;border-bottom-color:#CBD5E1;color:#94A3B8;cursor:not-allowed}
+.btn3d.teal{background:var(--teal);border-bottom-color:var(--teal-dark)}
+.btn3d.amber{background:var(--amber);border-bottom-color:var(--amber-dark)}
+.btn3d.red{background:var(--red);border-bottom-color:var(--red-dark)}
+.btn3d.blue{background:var(--blue);border-bottom-color:var(--blue-dark)}
+
+/* Minimal Login */
+.login{flex:1;display:flex;flex-direction:column;justify-content:center;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+.login-mark{width:104px;height:86px;margin:0 auto 16px;display:block}
+.login h1{margin:0;text-align:center;font-size:28px;font-weight:900;color:var(--text)}
+.login-sub{margin:4px 0 28px;text-align:center;font-size:15px;font-weight:600;color:var(--muted)}
+.name-in{
+  width:100%;min-height:54px;padding:12px 16px;border-radius:16px;
+  border:2px solid var(--border);border-bottom-width:3px;background:var(--surface);
+  color:var(--text);font-size:17px;font-weight:700;text-align:center;outline:none;transition:border-color .15s,background-color .15s;
+}
+.name-in:focus{border-color:var(--teal);background:#fff}
+.login-err{min-height:24px;margin:6px 0 10px;text-align:center;font-size:13.5px;font-weight:700;color:var(--red)}
+
+/* Minimal 56px Top Chrome */
+.topbar{
+  height:56px;padding:0 12px;display:flex;align-items:center;gap:10px;
+  position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);
+}
+.icon-btn{
+  width:44px;height:44px;border-radius:12px;border:0;background:transparent;color:var(--muted);
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  transition:background-color .12s,color .12s,transform .08s;
+}
+.icon-btn:active{transform:scale(.92);background:var(--surface)}
+.icon-btn svg{width:24px;height:24px}
+.icon-btn.hint-on{color:#D97706}
+.icon-btn.hint-pulse{color:#D97706;animation:hintPulse 1.3s ease-in-out infinite}
+.icon-btn.muted{color:#CBD5E1}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+
+.prog-wrap{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.prog-track{flex:1;height:13px;border-radius:999px;background:#E2E8F0;overflow:hidden;position:relative}
+.prog-fill{height:100%;border-radius:999px;background:var(--green);position:relative;transition:width .35s cubic-bezier(.34,1.35,.64,1)}
+.prog-fill::after{content:"";position:absolute;top:2.5px;left:6px;right:6px;height:3.5px;border-radius:999px;background:rgba(255,255,255,.35)}
+.sync-dot{width:8px;height:8px;border-radius:50%;background:#CBD5E1;flex:none;transition:background-color .2s}
+.sync-dot.saving{background:var(--amber);animation:hintPulse .9s ease-in-out infinite}
+.sync-dot.ok{background:var(--green)}
+.sync-dot.err{background:var(--red)}
+.top-tools{display:flex;align-items:center;gap:2px;flex:none}
+
+/* Open Canvas */
+.canvas{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 18px 98px}
+.canvas.top-align{justify-content:flex-start;padding-top:12px}
+.canvas.pad-drawer{padding-bottom:220px}
+
+.q-title{margin:0 0 16px;font-size:19px;font-weight:800;line-height:1.58;color:var(--text);text-align:center}
+.visual-stage{margin:0 auto 16px;width:100%;max-width:348px;display:flex;justify-content:center}
+.visual-stage svg{width:100%;height:auto;display:block}
+.stage{width:100%;position:relative}
+
+/* Hints */
+.hints-area{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.hint-chip{
+  display:flex;align-items:flex-start;gap:7px;background:var(--amber-soft);color:var(--amber-text);
+  border:1.5px solid #FDE68A;border-radius:14px;padding:8px 12px;font-size:13.5px;font-weight:700;line-height:1.5;
+  animation:fadeSlide .2s ease-out;
+}
+.hint-chip svg{width:17px;height:17px;color:#D97706;flex:none;margin-top:2px}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Chunky 3D Choices */
+.choices{display:grid;grid-template-columns:1fr;gap:10px;width:100%}
+.choices.cols-2{grid-template-columns:1fr 1fr}
+.choices.cols-3{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.choice{
+  min-height:56px;padding:11px 14px;border-radius:16px;
+  border:2px solid var(--border);border-bottom:4px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:16px;font-weight:800;line-height:1.45;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  transition:transform .06s ease,border-bottom-width .06s ease,border-color .12s,background-color .12s;
+}
+.choices.cols-2 .choice{min-height:66px;font-size:16px}
+.choices.cols-3 .choice{min-height:64px;font-size:13.5px;padding:8px 6px}
+.choice:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+.choice.sel{border-color:var(--teal);border-bottom-color:var(--teal-dark);background:var(--teal-soft);color:var(--teal-text)}
+.choice.ok{border-color:var(--green);border-bottom-color:var(--green-dark);background:var(--green-soft);color:var(--green-text)}
+.choice.bad{border-color:var(--red);border-bottom-color:var(--red-dark);background:var(--red-soft);color:var(--red-text)}
+
+/* Push / Pull 3-Row Sorter (Q2) */
+.pp-list{display:flex;flex-direction:column;gap:12px}
+.pp-row{border:2px solid var(--border);border-radius:18px;padding:11px 12px;background:#fff}
+.pp-row.bad{border-color:var(--red);background:#FFF5F5}
+.pp-row.ok{border-color:var(--green);background:#F0FDF4}
+.pp-label{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;margin-bottom:9px;color:var(--text)}
+.pp-label svg{width:22px;height:22px;color:var(--teal);flex:none}
+.pp-toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pp-btn{
+  min-height:46px;border-radius:12px;border:2px solid var(--border);border-bottom:3.5px solid var(--border-dark);
+  background:var(--surface);color:var(--text);font-size:14.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  transition:transform .05s,border-bottom-width .05s,background-color .12s,border-color .12s;
+}
+.pp-btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:1.5px}
+.pp-btn.sel-push{border-color:var(--orange);border-bottom-color:var(--orange-dark);background:var(--orange-soft);color:#9A3412}
+.pp-btn.sel-pull{border-color:var(--blue);border-bottom-color:var(--blue-dark);background:var(--blue-soft);color:#1E40AF}
+
+/* Tap-to-Match (Q6) */
+.match-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;align-items:stretch}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.m-btn{
+  min-height:66px;padding:8px 10px;border-radius:15px;
+  border:2px solid var(--border);border-bottom:4px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:14px;font-weight:800;line-height:1.4;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:right;position:relative;
+  transition:transform .06s,border-bottom-width .06s,border-color .12s,background-color .12s;
+}
+.m-btn.right-col{justify-content:center;text-align:center}
+.m-btn:active:not(:disabled){transform:translateY(2px);border-bottom-width:1.5px}
+.m-btn.active{border-color:var(--teal);border-bottom-color:var(--teal-dark);background:var(--teal-soft);color:var(--teal-text)}
+.m-btn.pair-0{border-color:#0D9488;border-bottom-color:#0F766E;background:#CCFBF1;color:#115E59}
+.m-btn.pair-1{border-color:#2563EB;border-bottom-color:#1D4ED8;background:#DBEAFE;color:#1E40AF}
+.m-btn.pair-2{border-color:#7C3AED;border-bottom-color:#6D28D9;background:#EDE9FE;color:#5B21B6}
+.m-btn.bad{border-color:var(--red);border-bottom-color:var(--red-dark);background:var(--red-soft);color:var(--red-text)}
+.m-badge{
+  width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+}
+.m-badge.b0{background:#0D9488}
+.m-badge.b1{background:#2563EB}
+.m-badge.b2{background:#7C3AED}
+
+/* Interactive Weight Builder Controls (Q12) */
+.wt-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
+.wt-btn{
+  min-width:118px;min-height:50px;padding:8px 14px;border-radius:14px;
+  border:2px solid var(--border);border-bottom:4px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:16px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  transition:transform .06s,border-bottom-width .06s;
+}
+.wt-btn:active:not(:disabled){transform:translateY(3px);border-bottom-width:1px}
+.wt-btn.plus{background:var(--blue-soft);border-color:#93C5FD;border-bottom-color:var(--blue);color:#1E40AF}
+.wt-btn.minus{background:var(--surface);color:var(--muted)}
+.wt-btn:disabled{opacity:.4;cursor:not-allowed}
+.wt-pill{
+  min-width:92px;min-height:48px;padding:6px 12px;border-radius:14px;
+  background:#EFF6FF;border:2px solid #BFDBFE;color:#1E3A8A;
+  font-size:17px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;
+}
+
+/* Lab Animations */
+.sim-slide{animation:crateSlide .65s cubic-bezier(.22,.85,.35,1) forwards}
+@keyframes crateSlide{from{transform:translateX(0)}to{transform:translateX(-36px)}}
+.sim-glow{transition:opacity .3s ease}
+
+/* Docked Bottom Check Bar */
+.bottom-dock{
+  position:fixed;bottom:0;left:0;right:0;z-index:25;
+  background:#fff;border-top:2px solid var(--border);
+  padding:12px 16px calc(14px + env(safe-area-inset-bottom));
+}
+.bottom-dock-inner{max-width:448px;margin:0 auto}
+
+/* Slide-up Feedback Drawer */
+.drawer{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  border-top-left-radius:24px;border-top-right-radius:24px;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(105%);
+  transition:transform .28s cubic-bezier(.175,.885,.32,1.18);
+  pointer-events:none;
+  box-shadow:0 -10px 30px rgba(15,23,42,.14);
+}
+.drawer.open{transform:translateY(0);pointer-events:auto}
+.drawer.ok{background:var(--green-soft);border-top:3px solid var(--green);color:var(--green-text)}
+.drawer.warn{background:var(--amber-soft);border-top:3px solid var(--amber);color:var(--amber-text)}
+.drawer.bad{background:var(--red-soft);border-top:3px solid var(--red);color:var(--red-text)}
+.drawer.rev{background:var(--teal-soft);border-top:3px solid var(--teal);color:var(--teal-text)}
+.drawer-inner{max-width:448px;margin:0 auto}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.drawer-title-wrap{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900}
+.drawer-title-wrap svg{width:24px;height:24px;flex:none}
+.drawer-msg{margin:0 0 14px;font-size:14.5px;font-weight:700;line-height:1.55}
+.reveal-link{
+  border:1.5px solid currentColor;background:rgba(255,255,255,.55);color:inherit;
+  border-radius:10px;padding:4px 10px;font-size:12.5px;font-weight:800;min-height:34px;flex:none;
+}
+
+/* Menu Bottom Sheet */
+.backdrop{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:480px;border-radius:24px 24px 0 0;padding:16px 18px calc(20px + env(safe-area-inset-bottom));max-height:85dvh;overflow-y:auto}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-name{font-size:16px;font-weight:900;color:var(--text)}
+.sheet-sync{font-size:12.5px;font-weight:700;color:var(--muted)}
+.sheet-sync.ok{color:var(--green-text)}
+.sheet-sync.err{color:var(--red-text)}
+.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tile{
+  min-height:50px;border-radius:13px;border:2px solid var(--border);border-bottom:3.5px solid var(--border-dark);
+  background:#fff;color:var(--text);font-size:16.5px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+}
+.tile:active{transform:translateY(2px);border-bottom-width:1.5px}
+.tile.cur{border-color:var(--teal);border-bottom-color:var(--teal-dark);box-shadow:0 0 0 2px rgba(13,148,136,.28)}
+.tile.ok1{background:var(--green-soft);border-color:var(--green);border-bottom-color:var(--green-dark);color:var(--green-text)}
+.tile.ok2{background:#ECFDF5;border-color:#86EFAC;border-bottom-color:#22C55E;color:#15803D}
+.tile.rev{background:var(--teal-soft);border-color:var(--teal);border-bottom-color:var(--teal-dark);color:var(--teal-text)}
+.tile.retry{background:var(--amber-soft);border-color:var(--amber);border-bottom-color:var(--amber-dark);color:var(--amber-text)}
+.sheet-link{display:block;width:100%;margin-top:8px;min-height:44px;border:0;background:transparent;color:var(--muted);font-size:14px;font-weight:700;text-align:center}
+
+/* Summary */
+.summary{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 18px calc(24px + env(safe-area-inset-bottom))}
+.sum-badge{width:72px;height:72px;border-radius:22px;background:var(--green-soft);border:2px solid var(--green);border-bottom:5px solid var(--green-dark);color:var(--green-dark);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.sum-badge svg{width:38px;height:38px}
+.summary h1{margin:0 0 4px;text-align:center;font-size:24px;font-weight:900}
+.sum-sync{text-align:center;font-size:13.5px;font-weight:800;color:var(--green-text);margin-bottom:20px}
+.sum-sync.err{color:var(--red-text)}
+.sum-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.s-box{border:2px solid var(--border);border-bottom:4px solid var(--border-dark);border-radius:16px;padding:12px 6px;text-align:center;background:#fff}
+.s-val{font-size:24px;font-weight:900;color:var(--text);line-height:1.2}
+.s-val.green{color:var(--green-dark)}
+.s-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.rev-list{margin-bottom:20px}
+.rev-title{font-size:13.5px;font-weight:800;color:var(--muted);margin-bottom:8px;text-align:center}
+.rev-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.rev-chip{
+  min-width:46px;min-height:42px;padding:0 12px;border-radius:12px;
+  border:2px solid var(--amber);border-bottom:3.5px solid var(--amber-dark);
+  background:var(--amber-soft);color:var(--amber-text);font-size:14.5px;font-weight:900;
+}
+
+/* Micro-interactions */
+.anim-pop{animation:popScale .32s cubic-bezier(.175,.885,.32,1.275)}
+@keyframes popScale{0%{transform:scale(1)}45%{transform:scale(1.045)}100%{transform:scale(1)}}
+.anim-shake{animation:shakeX .36s ease-in-out}
+@keyframes shakeX{0%,100%{transform:translateX(0)}18%,58%{transform:translateX(-8px)}38%,78%{transform:translateX(8px)}}
+.confetti-burst{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.cf-dot{position:absolute;width:10px;height:10px;border-radius:3px;animation:cfFly .72s cubic-bezier(.16,.84,.44,1) forwards}
+@keyframes cfFly{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.45) rotate(var(--rot))}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .confetti-burst{display:none!important}
+}
+@media (max-width:355px){
+  .canvas{padding:8px 12px 98px}
+  .wt-btn{min-width:100px;font-size:14.5px}
+  .m-btn{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <!-- Minimal Login -->
+  <section id="view-login" class="login">
+    <svg class="login-mark" viewBox="0 0 120 96" aria-hidden="true">
+      <rect x="20" y="34" width="80" height="8" rx="4" fill="#CBD5E1"/>
+      <rect x="28" y="42" width="8" height="40" rx="3" fill="#94A3B8"/>
+      <rect x="84" y="42" width="8" height="40" rx="3" fill="#94A3B8"/>
+      <rect x="44" y="18" width="32" height="14" rx="5" fill="#0D9488"/>
+      <circle cx="51" cy="33" r="5" fill="#0F172A"/>
+      <circle cx="69" cy="33" r="5" fill="#0F172A"/>
+      <circle cx="16" cy="34" r="6" fill="#2563EB"/>
+      <circle cx="104" cy="34" r="6" fill="#F97316"/>
+      <line x1="16" y1="28" x2="44" y2="25" stroke="#475569" stroke-width="2.5"/>
+      <line x1="76" y1="25" x2="104" y2="28" stroke="#475569" stroke-width="2.5"/>
+      <line x1="16" y1="40" x2="16" y2="62" stroke="#475569" stroke-width="2.5"/>
+      <line x1="104" y1="40" x2="104" y2="54" stroke="#475569" stroke-width="2.5"/>
+      <rect x="7" y="62" width="18" height="16" rx="4" fill="#2563EB"/>
+      <rect x="95" y="54" width="18" height="16" rx="4" fill="#F97316"/>
+      <path d="M56 10l-8 0l0-4l-7 7l7 7l0-4l8 0z" fill="#58CC02"/>
+    </svg>
+    <h1>ورزش و نیرو</h1>
+    <p class="login-sub">علوم پایه ششم · فصل ۶</p>
+    <input class="name-in" id="nm" type="text" maxlength="60" autocomplete="off" placeholder="نام و نام خانوادگی" aria-label="نام و نام خانوادگی">
+    <div class="login-err" id="login-err" role="alert"></div>
+    <button class="btn3d" id="btn-start" type="button">شروع</button>
+  </section>
+
+  <!-- Practice View -->
+  <section id="view-practice" class="hidden" style="display:flex;flex-direction:column;min-height:100dvh">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-map" type="button" aria-label="فهرست سؤال‌ها">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="prog-wrap">
+        <div class="prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="prog-bar">
+          <div class="prog-fill" id="prog-fill" style="width:0%"></div>
+        </div>
+        <span class="sync-dot" id="sync-dot" aria-label="وضعیت ذخیره"></span>
+      </div>
+      <div class="top-tools">
+        <button class="icon-btn" id="btn-hint" type="button" aria-label="راهنمایی">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-sound" type="button" aria-label="صدا">
+          <span id="sound-ic"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="canvas" id="canvas">
+      <h2 class="q-title" id="q-title"></h2>
+      <div class="visual-stage hidden" id="visual-stage"></div>
+      <div class="stage" id="answer-stage"></div>
+      <div class="hints-area hidden" id="hints-area"></div>
+    </main>
+
+    <div class="bottom-dock" id="bottom-dock">
+      <div class="bottom-dock-inner">
+        <button class="btn3d" id="btn-check" type="button">بررسی</button>
+      </div>
+    </div>
+
+    <div class="drawer" id="drawer" role="status" aria-live="polite">
+      <div class="drawer-inner">
+        <div class="drawer-head">
+          <div class="drawer-title-wrap">
+            <span id="drawer-ic"></span>
+            <span id="drawer-title"></span>
+          </div>
+          <button type="button" class="reveal-link hidden" id="btn-reveal">دیدن جواب</button>
+        </div>
+        <p class="drawer-msg" id="drawer-msg"></p>
+        <button type="button" class="btn3d" id="drawer-cta"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary View -->
+  <section id="view-summary" class="summary hidden"></section>
+
+  <!-- Menu Sheet -->
+  <div class="backdrop hidden" id="map-modal" role="dialog" aria-modal="true" aria-label="فهرست سؤال‌ها">
+    <div class="sheet">
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-name" id="sheet-name"></div>
+          <div class="sheet-sync" id="sheet-sync"></div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-map" aria-label="بستن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="map-grid" id="map-grid"></div>
+      <button type="button" class="btn3d" id="btn-finish-map">پایان و گزارش</button>
+      <button type="button" class="sheet-link" id="btn-switch-map">تغییر نام دانش‌آموز</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONFIG = { URL: 'https://script.google.com/macros/s/AKfycbyI3ql5V52tpaAOpBa7gj3sTVZTgIoUvg3HKQgndqAJsPymPq4xCVdlZQBKBjV5FF7i/exec' };
+const STORAGE_KEY = 'niroo6-worksheet-v1';
+const SOUND_KEY = 'niroo6-sound-muted';
+
+const FA = '۰۱۲۳۴۵۶۷۸۹';
+const fa = s => String(s ?? '').replace(/\d/g, d => FA[d]);
+const $ = id => document.getElementById(id);
+
+/* ===== Icons ===== */
+const IC = {
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>',
+  info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
+  volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4"/><path d="M6 3h12v7a6 6 0 0 1-12 0V3z"/><path d="M12 16v5M8 21h8"/></svg>',
+  drawer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 12h18M10 8h4M10 16h4"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+  ball: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10l4-3z"/></svg>',
+  arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+};
+
+/* ===== Web Audio API Synth ===== */
+const Sound = (() => {
+  let ctx = null, unlocked = false, muted = false;
+  try { muted = localStorage.getItem(SOUND_KEY) === '1'; } catch (e) {}
+
+  function ensure() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+    }
+    if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+    return ctx;
+  }
+
+  // iOS Safari requires unlocking Web Audio inside a user gesture with a silent buffer.
+  function unlock() {
+    if (unlocked) return;
+    const c = ensure();
+    if (!c) return;
+    unlocked = true;
+    try {
+      const buf = c.createBuffer(1, 1, 22050);
+      const src = c.createBufferSource();
+      src.buffer = buf; src.connect(c.destination); src.start(0);
+    } catch (e) {}
+  }
+
+  function tone(f0, f1, dur, vol, type = 'sine', delay = 0) {
+    if (muted) return;
+    const c = ensure();
+    if (!c) return;
+    const t = c.currentTime + delay;
+    const osc = c.createOscillator(), gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(f0, t);
+    if (f1 !== f0) osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.linearRampToValueAtTime(vol, t + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(gain); gain.connect(c.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+
+  return {
+    isMuted: () => muted,
+    toggle() {
+      muted = !muted;
+      try { localStorage.setItem(SOUND_KEY, muted ? '1' : '0'); } catch (e) {}
+      if (!muted) { unlock(); tone(587.33, 587.33, 0.08, 0.12, 'triangle'); }
+      return muted;
+    },
+    unlock,
+    tap: () => tone(520, 260, 0.028, 0.1, 'sine'),
+    weight: (up = true) => tone(up ? 390 : 280, up ? 520 : 190, 0.065, 0.13, 'triangle'),
+    slide() {
+      if (muted) return;
+      const c = ensure();
+      if (!c) return;
+      const len = Math.floor(c.sampleRate * 0.36);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      const flt = c.createBiquadFilter();
+      flt.type = 'bandpass';
+      flt.frequency.setValueAtTime(340, c.currentTime);
+      flt.frequency.exponentialRampToValueAtTime(860, c.currentTime + 0.34);
+      const gain = c.createGain();
+      gain.gain.setValueAtTime(0.11, c.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.36);
+      src.connect(flt); flt.connect(gain); gain.connect(c.destination);
+      src.start();
+    },
+    hint() {
+      tone(660, 660, 0.12, 0.12, 'sine', 0);
+      tone(880, 880, 0.18, 0.11, 'sine', 0.09);
+    },
+    correct(streak = 1) {
+      tone(523.25, 523.25, 0.14, 0.16, 'triangle', 0);
+      tone(659.25, 659.25, 0.16, 0.16, 'triangle', 0.065);
+      tone(783.99, 783.99, 0.24, 0.17, 'triangle', 0.13);
+      if (streak >= 3) tone(1046.5, 1046.5, 0.28, 0.14, 'sine', 0.2);
+    },
+    wrong() {
+      if (muted) return;
+      const c = ensure();
+      if (!c) return;
+      [0, 0.11].forEach((d, idx) => {
+        const t = c.currentTime + d;
+        const osc = c.createOscillator(), flt = c.createBiquadFilter(), gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(idx === 0 ? 190 : 150, t);
+        osc.frequency.exponentialRampToValueAtTime(idx === 0 ? 155 : 120, t + 0.1);
+        flt.type = 'lowpass'; flt.frequency.setValueAtTime(420, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+        osc.connect(flt); flt.connect(gain); gain.connect(c.destination);
+        osc.start(t); osc.stop(t + 0.14);
+      });
+    },
+    complete() {
+      [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => {
+        tone(f, f, i === 4 ? 0.45 : 0.16, 0.15, i === 4 ? 'sine' : 'triangle', i * 0.065);
+      });
+    }
+  };
+})();
+
+/* ===== Haptics + Visual Micro-interactions ===== */
+const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+
+function pulseAnim(el, cls) {
+  if (!el || reducedMotion()) return;
+  el.classList.remove('anim-pop', 'anim-shake');
+  void el.offsetWidth;
+  el.classList.add(cls);
+}
+
+function burstConfetti(cx, cy, count = 12) {
+  if (reducedMotion()) return;
+  const layer = document.createElement('div');
+  layer.className = 'confetti-burst';
+  const cols = ['#58CC02', '#0D9488', '#F97316', '#2563EB', '#FACC15'];
+  const x = cx ?? window.innerWidth / 2;
+  const y = cy ?? window.innerHeight * 0.6;
+  for (let i = 0; i < count; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'cf-dot';
+    const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+    const dist = 65 + Math.random() * 80;
+    dot.style.left = `${x - 5}px`;
+    dot.style.top = `${y - 5}px`;
+    dot.style.background = cols[i % cols.length];
+    dot.style.setProperty('--tx', `${Math.cos(ang) * dist}px`);
+    dot.style.setProperty('--ty', `${Math.sin(ang) * dist - 40}px`);
+    dot.style.setProperty('--rot', `${(Math.random() - 0.5) * 320}deg`);
+    layer.appendChild(dot);
+  }
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 760);
+}
+
+const Haptics = {
+  tap: () => vibrate(10),
+  correct(el) {
+    vibrate([25, 45, 35]);
+    pulseAnim(el, 'anim-pop');
+    const r = el ? el.getBoundingClientRect() : null;
+    burstConfetti(r ? r.left + r.width / 2 : undefined, r ? r.top + r.height / 2 : undefined, 12);
+  },
+  wrong(el) { vibrate([70, 35, 70]); pulseAnim(el, 'anim-shake'); },
+  complete() { vibrate([30, 40, 30, 40, 80]); burstConfetti(window.innerWidth / 2, window.innerHeight * 0.28, 22); }
+};
+
+/* ===== Physics & Textbook SVG Illustrations ===== */
+const svgQ1 = () => `<svg viewBox="0 0 320 132" role="img" aria-label="باد بادبادک را می‌برد و دست توپ را می‌گیرد">
+  <rect x="0" y="0" width="320" height="132" rx="20" fill="#F0F9FF"/>
+  <!-- Kite + Wind -->
+  <path d="M22 46 Q42 38 62 46" fill="none" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+  <path d="M16 62 Q40 54 66 62" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 78 Q44 72 60 78" fill="none" stroke="#0EA5E9" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="104,22 134,54 104,88 74,54" fill="#10B981" stroke="#065F46" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="104,22 134,54 104,54" fill="#FFFFFF"/>
+  <polygon points="104,54 134,54 104,88" fill="#EF4444"/>
+  <path d="M104 88 Q92 106 108 118" fill="none" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="164" y1="22" x2="164" y2="110" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5"/>
+  <!-- Ball + push lines -->
+  <circle cx="248" cy="64" r="28" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+  <polygon points="248,46 263,57 257,74 239,74 233,57" fill="#1E293B"/>
+  <path d="M206 64 L184 64" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="212,64 198,55 198,73" fill="#F97316"/>
+  <path d="M286 48 Q298 64 286 80" fill="none" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+</svg>`;
+
+const svgQ3 = () => `<svg viewBox="0 0 320 132" role="img" aria-label="تغییر جهت توپ تنیس با ضربه راکت">
+  <rect x="0" y="0" width="320" height="132" rx="20" fill="#F0FDF4"/>
+  <!-- Net -->
+  <line x1="16" y1="112" x2="304" y2="112" stroke="#16A34A" stroke-width="3"/>
+  <path d="M168 62 L168 112" stroke="#475569" stroke-width="3"/>
+  <!-- Racket -->
+  <ellipse cx="102" cy="62" rx="22" ry="30" transform="rotate(-18 102 62)" fill="#E2E8F0" stroke="#1E293B" stroke-width="3.5"/>
+  <line x1="88" y1="42" x2="108" y2="86" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="100" y1="36" x2="116" y2="76" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="82" y1="60" x2="120" y2="50" stroke="#94A3B8" stroke-width="1.2"/>
+  <line x1="86" y1="74" x2="122" y2="64" stroke="#94A3B8" stroke-width="1.2"/>
+  <rect x="64" y="84" width="30" height="10" rx="5" transform="rotate(-48 79 89)" fill="#0D9488"/>
+  <!-- Incoming dashed arrow -->
+  <path d="M266 36 Q200 22 140 50" fill="none" stroke="#2563EB" stroke-width="3" stroke-dasharray="6 5"/>
+  <polygon points="134,53 148,55 142,42" fill="#2563EB"/>
+  <!-- Outgoing solid arrow -->
+  <path d="M138 66 Q204 94 268 74" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="276,71 261,68 265,83" fill="#F97316"/>
+  <!-- Ball -->
+  <circle cx="130" cy="60" r="14" fill="#A3E635" stroke="#365314" stroke-width="2.2"/>
+  <path d="M122 50 Q130 60 122 70" fill="none" stroke="#fff" stroke-width="2"/>
+</svg>`;
+
+const svgQ4 = () => `<svg viewBox="0 0 320 132" role="img" aria-label="ماشین مسابقه‌ای با چتر ترمز">
+  <rect x="0" y="0" width="320" height="132" rx="20" fill="#EFF6FF"/>
+  <line x1="14" y1="108" x2="306" y2="108" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+  <!-- Race car moving LEFT -->
+  <path d="M40 94 L46 78 L86 72 L116 60 L152 60 L166 78 L172 94 Z" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="116,64 148,64 156,76 106,76" fill="#DBEAFE"/>
+  <circle cx="72" cy="96" r="12" fill="#0F172A"/><circle cx="72" cy="96" r="5" fill="#CBD5E1"/>
+  <circle cx="146" cy="96" r="12" fill="#0F172A"/><circle cx="146" cy="96" r="5" fill="#CBD5E1"/>
+  <!-- Parachute lines -->
+  <line x1="170" y1="74" x2="232" y2="32" stroke="#475569" stroke-width="1.8"/>
+  <line x1="170" y1="74" x2="232" y2="92" stroke="#475569" stroke-width="1.8"/>
+  <line x1="170" y1="74" x2="236" y2="62" stroke="#475569" stroke-width="1.6"/>
+  <!-- Braking parachute -->
+  <path d="M232 24 C292 26 292 98 232 100 Z" fill="#F97316" stroke="#9A3412" stroke-width="2.2"/>
+  <path d="M232 42 C272 44 272 80 232 82 Z" fill="#FFFFFF" opacity=".9"/>
+  <!-- Velocity arrow vs drag arrow -->
+  <path d="M188 46 L216 46" stroke="#EA580C" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="222,46 210,39 210,53" fill="#EA580C"/>
+  <path d="M62 44 L34 44" stroke="#1E40AF" stroke-width="3.5" stroke-linecap="round"/>
+  <polygon points="28,44 40,37 40,51" fill="#1E40AF"/>
+</svg>`;
+
+const svgQ5 = () => `<svg viewBox="0 0 320 132" role="img" aria-label="ضربه مشت به کیسه بوکس و فرورفتگی آن">
+  <rect x="0" y="0" width="320" height="132" rx="20" fill="#FFF7ED"/>
+  <!-- Hanging chain -->
+  <line x1="112" y1="0" x2="112" y2="26" stroke="#475569" stroke-width="4" stroke-dasharray="4 3"/>
+  <!-- Dented punching bag -->
+  <path d="M84 26 Q112 20 140 26 L140 44 Q122 66 140 88 L140 110 Q112 118 84 110 Z" fill="#1E293B" stroke="#0F172A" stroke-width="2.2"/>
+  <path d="M132 50 Q124 66 132 82" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="3 3"/>
+  <!-- Glove + arm -->
+  <rect x="194" y="57" width="84" height="18" rx="9" fill="#3B82F6"/>
+  <path d="M136 66 C136 48 164 44 186 52 L196 52 L196 80 L184 80 C162 88 136 84 136 66 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.4"/>
+  <!-- Impact sparks -->
+  <line x1="146" y1="38" x2="156" y2="28" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="146" y1="94" x2="156" y2="104" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <line x1="258" y1="66" x2="220" y2="66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</svg>`;
+
+const svgQ7 = () => `<svg viewBox="0 0 320 124" role="img" aria-label="شخص پشت خودرو بدون هل دادن">
+  <rect x="0" y="0" width="320" height="124" rx="20" fill="#FEF2F2"/>
+  <line x1="16" y1="104" x2="304" y2="104" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Car -->
+  <path d="M38 90 L44 68 L76 62 L98 44 L152 44 L174 66 L194 70 L198 90 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2.2" stroke-linejoin="round"/>
+  <polygon points="100,49 148,49 164,65 86,65" fill="#FEE2E2"/>
+  <circle cx="76" cy="92" r="12" fill="#0F172A"/><circle cx="76" cy="92" r="5" fill="#CBD5E1"/>
+  <circle cx="164" cy="92" r="12" fill="#0F172A"/><circle cx="164" cy="92" r="5" fill="#CBD5E1"/>
+  <!-- Person standing apart (no contact) -->
+  <circle cx="246" cy="36" r="11" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
+  <rect x="236" y="48" width="20" height="30" rx="8" fill="#0D9488"/>
+  <line x1="242" y1="78" x2="238" y2="103" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="252" y1="78" x2="256" y2="103" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Gap question mark -->
+  <text x="218" y="68" font-size="22" font-weight="900" text-anchor="middle" fill="#DC2626" font-family="Vazirmatn,Tahoma">؟</text>
+</svg>`;
+
+const svgQ8 = () => `<svg viewBox="0 0 320 124" role="img" aria-label="دو نفر طناب را در دو جهت مخالف می‌کشند">
+  <rect x="0" y="0" width="320" height="124" rx="20" fill="#F0FDFA"/>
+  <line x1="16" y1="106" x2="304" y2="106" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Rope -->
+  <line x1="88" y1="68" x2="232" y2="68" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+  <!-- Left person pulling left -->
+  <circle cx="66" cy="38" r="11" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
+  <path d="M58 50 L74 50 L80 80 L58 80 Z" fill="#2563EB"/>
+  <line x1="72" y1="58" x2="92" y2="68" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+  <line x1="62" y1="80" x2="50" y2="104" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="74" y1="80" x2="82" y2="104" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Right person pulling right -->
+  <circle cx="254" cy="38" r="11" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
+  <path d="M246 50 L262 50 L262 80 L240 80 Z" fill="#F97316"/>
+  <line x1="248" y1="58" x2="228" y2="68" stroke="#F97316" stroke-width="6" stroke-linecap="round"/>
+  <line x1="258" y1="80" x2="270" y2="104" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="246" y1="80" x2="238" y2="104" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+  <!-- Opposing force arrows -->
+  <path d="M148 44 L108 44" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="100,44 114,36 114,52" fill="#2563EB"/>
+  <path d="M172 44 L212 44" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="220,44 206,36 206,52" fill="#F97316"/>
+</svg>`;
+
+const svgQ10 = () => `<svg viewBox="0 0 320 124" role="img" aria-label="طناب‌کشی دو گروه برابر و روبان قرمز ثابت در وسط">
+  <rect x="0" y="0" width="320" height="124" rx="20" fill="#FFFBEB"/>
+  <line x1="16" y1="106" x2="304" y2="106" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="160" y1="16" x2="160" y2="106" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 4"/>
+  <!-- Rope -->
+  <line x1="36" y1="68" x2="284" y2="68" stroke="#B45309" stroke-width="6" stroke-linecap="round"/>
+  <!-- Red ribbon in center -->
+  <path d="M160 66 L150 90 M160 66 L170 90" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="160" cy="68" r="6" fill="#DC2626"/>
+  <!-- Left team dots -->
+  <circle cx="52" cy="48" r="9" fill="#2563EB"/><rect x="44" y="59" width="16" height="24" rx="6" fill="#2563EB"/>
+  <circle cx="86" cy="48" r="9" fill="#2563EB"/><rect x="78" y="59" width="16" height="24" rx="6" fill="#2563EB"/>
+  <!-- Right team dots -->
+  <circle cx="234" cy="48" r="9" fill="#F97316"/><rect x="226" y="59" width="16" height="24" rx="6" fill="#F97316"/>
+  <circle cx="268" cy="48" r="9" fill="#F97316"/><rect x="260" y="59" width="16" height="24" rx="6" fill="#F97316"/>
+  <!-- Equal opposing arrows -->
+  <path d="M148 34 L106 34" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="98,34 112,26 112,42" fill="#2563EB"/>
+  <path d="M172 34 L214 34" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="222,34 208,26 208,42" fill="#F97316"/>
+</svg>`;
+
+/* ===== Live Animated Crate Physics Lab (Q9) ===== */
+function renderCrateLab(side, simState) {
+  // simState: 'idle' | 'move-left' | 'tie'
+  const crateGroup = `
+    <g class="${simState === 'move-left' ? 'sim-slide' : ''}">
+      <rect x="122" y="50" width="76" height="62" rx="8" fill="#F59E0B" stroke="#92400E" stroke-width="2.6"/>
+      <line x1="138" y1="50" x2="138" y2="112" stroke="#B45309" stroke-width="2"/>
+      <line x1="160" y1="50" x2="160" y2="112" stroke="#B45309" stroke-width="2"/>
+      <line x1="182" y1="50" x2="182" y2="112" stroke="#B45309" stroke-width="2"/>
+      <!-- Person 1 on right pushing LEFT -->
+      <circle cx="226" cy="52" r="10" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
+      <path d="M219 63 L233 63 L238 92 L222 92 Z" fill="#F97316"/>
+      <line x1="221" y1="70" x2="200" y2="74" stroke="#F97316" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="224" y1="92" x2="216" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+      <line x1="234" y1="92" x2="242" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+      <!-- Orange force arrow 1 -->
+      <path d="M196 34 L164 34" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="156,34 170,26 170,42" fill="#F97316"/>
+      ${side === 'same' ? `
+        <!-- Person 2 behind Person 1 pushing SAME direction (LEFT) -->
+        <circle cx="268" cy="52" r="10" fill="#FDBA74" stroke="#065F46" stroke-width="2"/>
+        <path d="M261 63 L275 63 L280 92 L264 92 Z" fill="#0D9488"/>
+        <line x1="262" y1="70" x2="238" y2="73" stroke="#0D9488" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="266" y1="92" x2="258" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="276" y1="92" x2="284" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M242 20 L164 20" stroke="${simState === 'move-left' ? '#10B981' : '#0D9488'}" stroke-width="${simState === 'move-left' ? 5.5 : 4}" stroke-linecap="round"/>
+        <polygon points="156,20 172,11 172,29" fill="${simState === 'move-left' ? '#10B981' : '#0D9488'}"/>
+      ` : ''}
+      ${side === 'opp' ? `
+        <!-- Person 2 on LEFT pushing RIGHT (opposing) -->
+        <circle cx="94" cy="52" r="10" fill="#FDBA74" stroke="#1E3A8A" stroke-width="2"/>
+        <path d="M87 63 L101 63 L98 92 L82 92 Z" fill="#2563EB"/>
+        <line x1="99" y1="70" x2="120" y2="74" stroke="#2563EB" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="96" y1="92" x2="104" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="86" y1="92" x2="78" y2="112" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M124 34 L152 34" stroke="#2563EB" stroke-width="4" stroke-linecap="round"/>
+        <polygon points="158,34 146,26 146,42" fill="#2563EB"/>
+      ` : ''}
+    </g>`;
+
+  return `<svg viewBox="0 0 320 128" role="img" aria-label="جعبه سنگین روی زمین">
+    <rect x="0" y="0" width="320" height="128" rx="20" fill="${simState === 'move-left' ? '#ECFDF5' : (simState === 'tie' ? '#FFFBEB' : '#F8FAFC')}"/>
+    <line x1="14" y1="114" x2="306" y2="114" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+    ${crateGroup}
+  </svg>`;
+}
+
+/* ===== Live Animated Pulley-Cart Physics Lab (Q11 & Q12) ===== */
+function renderPulleyLab({ rightG, leftG, moveDir = 0, showEqual = false }) {
+  // moveDir: -1 (left), 0 (balanced center), +1 (right)
+  const dx = moveDir * 32;
+  const cartX = 160 + dx;
+  const leftPanY = 82 + (moveDir === -1 ? 22 : (moveDir === 1 ? -18 : 0));
+  const rightPanY = 82 + (moveDir === 1 ? 22 : (moveDir === -1 ? -18 : 0));
+
+  const drawBlocks = (cx, baseY, grams, color, stroke) => {
+    const cnt = Math.round(grams / 100);
+    let out = '';
+    for (let i = 0; i < cnt; i++) {
+      const y = baseY - (i + 1) * 9;
+      out += `<rect x="${cx - 12}" y="${y}" width="24" height="8" rx="2" fill="${color}" stroke="${stroke}" stroke-width="1"/>`;
+    }
+    return out;
+  };
+
+  return `<svg viewBox="0 0 320 156" role="img" aria-label="چهارچرخه متصل به دو قرقره و دو کفه">
+    <rect x="0" y="0" width="320" height="156" rx="20" fill="${showEqual ? '#ECFDF5' : '#F8FAFC'}"/>
+    <!-- Table top & legs -->
+    <rect x="66" y="64" width="188" height="10" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+    <rect x="82" y="74" width="10" height="62" rx="2" fill="#94A3B8"/>
+    <rect x="228" y="74" width="10" height="62" rx="2" fill="#94A3B8"/>
+    <!-- Center dashed marker -->
+    <line x1="160" y1="22" x2="160" y2="66" stroke="${showEqual ? '#10B981' : '#94A3B8'}" stroke-width="${showEqual ? 3 : 2}" stroke-dasharray="4 4"/>
+    <!-- Pulleys -->
+    <circle cx="58" cy="56" r="9" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="58" cy="56" r="3" fill="#334155"/>
+    <circle cx="262" cy="56" r="9" fill="#E2E8F0" stroke="#334155" stroke-width="2.5"/>
+    <circle cx="262" cy="56" r="3" fill="#334155"/>
+    <!-- Strings (connected dynamically!) -->
+    <line x1="${cartX - 24}" y1="48" x2="58" y2="48" stroke="#334155" stroke-width="2"/>
+    <line x1="${cartX + 24}" y1="48" x2="262" y2="48" stroke="#334155" stroke-width="2"/>
+    <line x1="50" y1="56" x2="50" y2="${leftPanY}" stroke="#334155" stroke-width="2"/>
+    <line x1="270" y1="56" x2="270" y2="${rightPanY}" stroke="#334155" stroke-width="2"/>
+    <!-- Cart -->
+    <g class="sim-cart" data-dir="${moveDir}">
+      <rect x="${cartX - 24}" y="38" width="48" height="20" rx="6" fill="#0D9488" stroke="#115E59" stroke-width="2"/>
+      <circle cx="${cartX - 13}" cy="60" r="5" fill="#0F172A"/>
+      <circle cx="${cartX + 13}" cy="60" r="5" fill="#0F172A"/>
+    </g>
+    ${showEqual ? `
+      <path d="M${cartX - 28} 25 L${cartX - 58} 25" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="${cartX - 64},25 ${cartX - 52},19 ${cartX - 52},31" fill="#2563EB"/>
+      <path d="M${cartX + 28} 25 L${cartX + 58} 25" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="${cartX + 64},25 ${cartX + 52},19 ${cartX + 52},31" fill="#F97316"/>
+    ` : ''}
+    <!-- Left Pan (Pan 2, Blue) -->
+    <path d="M32 ${leftPanY} L68 ${leftPanY} L64 ${leftPanY + 12} L36 ${leftPanY + 12} Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2"/>
+    ${drawBlocks(50, leftPanY, leftG, '#3B82F6', '#1E3A8A')}
+    <text x="50" y="140" font-size="11.5" font-weight="800" text-anchor="middle" fill="#1E40AF" font-family="Vazirmatn,Tahoma">کفهٔ ۲: ${fa(leftG)} گرم</text>
+    <!-- Right Pan (Pan 1, Orange) -->
+    <path d="M252 ${rightPanY} L288 ${rightPanY} L284 ${rightPanY + 12} L256 ${rightPanY + 12} Z" fill="#FFEDD5" stroke="#EA580C" stroke-width="2"/>
+    ${drawBlocks(270, rightPanY, rightG, '#F97316', '#9A3412')}
+    <text x="270" y="140" font-size="11.5" font-weight="800" text-anchor="middle" fill="#9A3412" font-family="Vazirmatn,Tahoma">کفهٔ ۱: ${fa(rightG)} گرم</text>
+  </svg>`;
+}
+
+/* ===== 12 Interactive Grade 6 Science Questions (Pages 40–46) ===== */
+const QUESTIONS = [
+  {
+    id: 1, type: 'mcq', cols: 1, visual: svgQ1,
+    prompt: 'کدام جمله دربارهٔ نیرو درست است؟',
+    choices: [
+      { id: 'a', label: 'خودِ نیرو را با چشم می‌بینیم' },
+      { id: 'b', label: 'نیرو را نمی‌بینیم، اما اثرش را می‌بینیم و حس می‌کنیم' },
+      { id: 'c', label: 'نیرو فقط هنگام ورزش وجود دارد' },
+      { id: 'd', label: 'اجسام بدون نیرو حرکت می‌کنند' }
+    ],
+    hints: [
+      'وقتی باد بادبادک را می‌برد، خود بادبادک را می‌بینیم یا خودِ نیرو را؟',
+      'در کتاب نوشته شده: نیرو را نمی‌بینیم، اما اثر آن را مشاهده و حس می‌کنیم.'
+    ],
+    solutionText: 'نیرو را نمی‌بینیم، اما اثر آن را بر جسم‌ها می‌بینیم و حس می‌کنیم.',
+    solutionVal: 'b',
+    check(v) {
+      if (v === 'b') return { ok: true, msg: 'آفرین! اثر نیرو روی حرکت یا شکل جسم دیده می‌شود.' };
+      if (v === 'a') return { ok: false, msg: 'ما خودِ نیرو را نمی‌بینیم؛ فقط اثرش را روی جسم می‌بینیم.' };
+      if (v === 'c') return { ok: false, msg: 'در همهٔ کارهای روزمره مثل دویدن یا باز کردن در نیرو هست.' };
+      return { ok: false, msg: 'برای شروع حرکت یا تغییر آن، حتماً نیرو لازم است.' };
+    }
+  },
+  {
+    id: 2, type: 'pushpull',
+    prompt: 'در هر کار، جسم هل داده می‌شود یا کشیده می‌شود؟',
+    rows: [
+      { id: 'r1', icon: 'drawer', label: 'بستن درِ کشوی میز', ans: 'push' },
+      { id: 'r2', icon: 'bag', label: 'بلند کردن کیف از زمین', ans: 'pull' },
+      { id: 'r3', icon: 'ball', label: 'شوت کردن توپ', ans: 'push' }
+    ],
+    hints: [
+      'اگر جسم از ما دور شود «هل دادن»، و اگر به سمت ما بیاید «کشیدن» است.',
+      'بستن کشو و شوت توپ جسم را دور می‌کنند؛ بلند کردن کیف آن را به سمت خودمان می‌آورد.'
+    ],
+    solutionText: 'بستن کشو: هل دادن · بلند کردن کیف: کشیدن · شوت توپ: هل دادن',
+    solutionVal: { r1: 'push', r2: 'pull', r3: 'push' },
+    check(v) {
+      const wrong = this.rows.filter(r => v[r.id] !== r.ans);
+      if (wrong.length === 0) return { ok: true, msg: 'هر سه کار روزمره را دقیق تشخیص دادی.' };
+      return { ok: false, msg: `«${wrong[0].label}» را دوباره بررسی کن؛ جسم از تو دور می‌شود یا به سمتت می‌آید؟` };
+    }
+  },
+  {
+    id: 3, type: 'mcq', cols: 2, visual: svgQ3,
+    prompt: 'ضربهٔ راکت چه اثری روی توپ تنیس دارد؟',
+    choices: [
+      { id: 'a', label: 'شروع حرکت' },
+      { id: 'b', label: 'تغییر جهت حرکت' },
+      { id: 'c', label: 'تغییر شکل جسم' },
+      { id: 'd', label: 'توقّف جسم' }
+    ],
+    hints: [
+      'به فلش آبی (رفت) و فلش نارنجی (برگشت) نگاه کن.',
+      'توپ قبل از ضربه در حرکت بود و بعد از ضربه به سمت مخالف رفت.'
+    ],
+    solutionText: 'تغییر جهت حرکت',
+    solutionVal: 'b',
+    check(v) {
+      if (v === 'b') return { ok: true, msg: 'راکت جهت حرکت توپ را برگرداند.' };
+      if (v === 'a') return { ok: false, msg: 'توپ از قبل در حال حرکت بود، ساکن نبود.' };
+      return { ok: false, msg: 'به جهت فلش‌ها دقت کن؛ مسیر حرکت توپ عوض شده.' };
+    }
+  },
+  {
+    id: 4, type: 'mcq', cols: 2, visual: svgQ4,
+    prompt: 'باز شدن چتر پشت ماشین مسابقه‌ای چه اثری دارد؟',
+    choices: [
+      { id: 'a', label: 'تند شدن حرکت' },
+      { id: 'b', label: 'کُند شدن حرکت' },
+      { id: 'c', label: 'تغییر شکل جسم' },
+      { id: 'd', label: 'تغییر جهت حرکت' }
+    ],
+    hints: [
+      'چتر در خلاف جهت حرکت ماشین نیرو وارد می‌کند.',
+      'نیرویی که خلاف جهت حرکت باشد سرعت ماشین را کم می‌کند.'
+    ],
+    solutionText: 'کُند شدن حرکت',
+    solutionVal: 'b',
+    check(v) {
+      if (v === 'b') return { ok: true, msg: 'چتر مثل ترمز سرعت ماشین را کم می‌کند.' };
+      if (v === 'a') return { ok: false, msg: 'جهت نیروی چتر خلاف حرکت است، پس سرعت را کم می‌کند.' };
+      return { ok: false, msg: 'هدف چتر پشت ماشین مسابقه‌ای کاهش سرعت است.' };
+    }
+  },
+  {
+    id: 5, type: 'mcq', cols: 2, visual: svgQ5,
+    prompt: 'ضربهٔ مشت به کیسهٔ بوکس کدام اثر نیرو را نشان می‌دهد؟',
+    choices: [
+      { id: 'a', label: 'توقّف جسم' },
+      { id: 'b', label: 'تغییر جهت حرکت' },
+      { id: 'c', label: 'تغییر شکل جسم' },
+      { id: 'd', label: 'شروع حرکت' }
+    ],
+    hints: [
+      'جای برخورد دستکش با کیسهٔ بوکس را نگاه کن.',
+      'سطح کیسهٔ بوکس در لحظهٔ ضربه فرورفته می‌شود.'
+    ],
+    solutionText: 'تغییر شکل جسم',
+    solutionVal: 'c',
+    check(v) {
+      if (v === 'c') return { ok: true, msg: 'فرورفتگی کیسه نمونهٔ واضح تغییر شکل جسم است.' };
+      return { ok: false, msg: 'به فرورفتگی سطح کیسه در محل برخورد دستکش دقت کن.' };
+    }
+  },
+  {
+    id: 6, type: 'match',
+    prompt: 'هر کار را به اثر درست آن وصل کن.',
+    left: [
+      { id: 'a', label: 'دروازه‌بان توپ را می‌گیرد' },
+      { id: 'b', label: 'هل دادن واگنِ ساکن' },
+      { id: 'c', label: 'هل دادن سورتمهٔ در حال حرکت' }
+    ],
+    right: [
+      { id: 'sp', label: 'تند شدن حرکت' },
+      { id: 'st', label: 'توقّف جسم' },
+      { id: 'go', label: 'شروع حرکت' }
+    ],
+    ans: { a: 'st', b: 'go', c: 'sp' },
+    hints: [
+      'اول روی یک جمله در ستون راست بزن، بعد روی اثر درست آن در ستون چپ بزن.',
+      'واگن ساکن → شروع حرکت · گرفتن توپ → توقّف · هل دادن سورتمهٔ روان → تند شدن.'
+    ],
+    solutionText: 'دروازه‌بان: توقّف جسم · واگن ساکن: شروع حرکت · سورتمه: تند شدن حرکت',
+    solutionVal: { a: 'st', b: 'go', c: 'sp' },
+    check(v) {
+      const wrong = this.left.filter(l => v[l.id] !== this.ans[l.id]);
+      if (wrong.length === 0) return { ok: true, msg: 'هر سه اثر نیرو را عالی وصل کردی.' };
+      return { ok: false, msg: `اتصال «${wrong[0].label}» درست نیست؛ دوباره به وضعیت جسم دقت کن.` };
+    }
+  },
+  {
+    id: 7, type: 'mcq', cols: 2, visual: svgQ7,
+    prompt: 'برای ایجاد نیرو، حداقل چند جسم باید بر هم اثر کنند؟',
+    choices: [
+      { id: 'a', label: 'یک جسم' },
+      { id: 'b', label: 'دو جسم' },
+      { id: 'c', label: 'سه جسم' },
+      { id: 'd', label: 'هیچ جسمی' }
+    ],
+    hints: [
+      'آیا ماشین بدون اینکه کسی یا چیزی آن را هل دهد حرکت می‌کند؟',
+      'نیرو اثر متقابل بین حداقل دو جسم است.'
+    ],
+    solutionText: 'دو جسم',
+    solutionVal: 'b',
+    check(v) {
+      if (v === 'b') return { ok: true, msg: 'درست است! نیرو اثر متقابل بین دو جسم است.' };
+      if (v === 'a') return { ok: false, msg: 'یک جسم به تنهایی نمی‌تواند به خودش نیرو وارد کند.' };
+      return { ok: false, msg: 'مثلاً دست و ماشین: حداقل دو جسم لازم است.' };
+    }
+  },
+  {
+    id: 8, type: 'mcq', cols: 2, visual: svgQ8,
+    prompt: 'وقتی دو نفر طناب را می‌کشند، <u>هر دو</u> به یکدیگر نیرو وارد می‌کنند.',
+    choices: [
+      { id: 't', label: 'درست' },
+      { id: 'f', label: 'نادرست' }
+    ],
+    hints: [
+      'در کشیدن طناب، فقط یک نفر نیرو می‌آورد یا هر دو طرف؟',
+      'نیرو اثر متقابل است؛ یعنی دو طرف همزمان به هم نیرو وارد می‌کنند.'
+    ],
+    solutionText: 'درست',
+    solutionVal: 't',
+    check(v) {
+      if (v === 't') return { ok: true, msg: 'بله، نیرو همیشه دوطرفه و متقابل است.' };
+      return { ok: false, msg: 'هر دو نفر همزمان یکدیگر را می‌کشند و به هم نیرو وارد می‌کنند.' };
+    }
+  },
+  {
+    id: 9, type: 'crate',
+    prompt: 'می‌خواهیم جعبهٔ سنگین راحت‌تر و سریع‌تر حرکت کند. دوستت را کدام طرف بگذار؟',
+    hints: [
+      'وقتی دو نفر از دو طرف مخالف هل بدهند، نیروها همدیگر را خنثی می‌کنند.',
+      'برای اینکه نیروی خالص بیشتر شود، دوستت را در همان جهت نفر اول بگذار.'
+    ],
+    solutionText: 'هم‌جهت (کنار نفر اول) تا نیروها با هم جمع شوند.',
+    solutionVal: 'same',
+    check(v) {
+      if (v === 'same') return { ok: true, sim: 'move-left', msg: 'دو نیروی هم‌جهت با هم جمع شدند و جعبه راحت حرکت کرد.' };
+      return { ok: false, sim: 'tie', msg: 'نیروهای هم‌اندازه در دو جهت مخالف هم را خنثی می‌کنند و جعبه حرکت نمی‌کند.' };
+    }
+  },
+  {
+    id: 10, type: 'mcq', cols: 1, visual: svgQ10,
+    prompt: 'با اینکه هر دو گروه طناب را می‌کشند، روبان وسط تکان نمی‌خورد. چرا؟',
+    choices: [
+      { id: 'a', label: 'هیچ نیرویی به طناب وارد نمی‌شود' },
+      { id: 'b', label: 'نیروهای دو گروه برابر و در خلاف جهت هم را خنثی می‌کنند' },
+      { id: 'c', label: 'طناب خیلی سبک است' },
+      { id: 'd', label: 'فقط یک گروه نیرو وارد می‌کند' }
+    ],
+    hints: [
+      'نیرو وارد می‌شود، اما به اندازهٔ برابر از دو طرف مخالف.',
+      'نیروهای برابر و خلاف جهت اثر هم را خنثی می‌کنند.'
+    ],
+    solutionText: 'نیروهای دو گروه برابر و در خلاف جهت هم را خنثی می‌کنند.',
+    solutionVal: 'b',
+    check(v) {
+      if (v === 'b') return { ok: true, msg: 'پس نیروی خالص صفر است و روبان ثابت می‌ماند.' };
+      if (v === 'a') return { ok: false, msg: 'هر دو گروه نیرو وارد می‌کنند، اما اثرشان خنثی شده است.' };
+      return { ok: false, msg: 'وقتی روبان وسط ثابت است یعنی دو گروه نیروی برابر وارد می‌کنند.' };
+    }
+  },
+  {
+    id: 11, type: 'pulleyPredict',
+    prompt: 'چهارچرخه را رها می‌کنیم. به کدام سمت حرکت می‌کند؟',
+    hints: [
+      'وزنهٔ کفهٔ ۱ (راست) ۲۰۰ گرم و کفهٔ ۲ (چپ) ۴۰۰ گرم است.',
+      'چهارچرخه همیشه به سمت وزنهٔ سنگین‌تر می‌رود.'
+    ],
+    solutionText: 'به سمت کفهٔ ۲ (چپ)، چون ۴۰۰ گرم از ۲۰۰ گرم سنگین‌تر است.',
+    solutionVal: 'left',
+    check(v) {
+      if (v === 'left') return { ok: true, dir: -1, msg: 'چون کفهٔ ۲ (۴۰۰ گرم) سنگین‌تر است، نیروی خالص به سمت چپ است.' };
+      if (v === 'still') return { ok: false, dir: -1, msg: 'وزنه‌ها برابر نیستند؛ کفهٔ ۲ (۴۰۰ گرم) سنگین‌تر است.' };
+      return { ok: false, dir: -1, msg: 'کفهٔ ۱ فقط ۲۰۰ گرم دارد و سبک‌تر است؛ چهارچرخه به سمت کفهٔ ۲ رفت.' };
+    }
+  },
+  {
+    id: 12, type: 'pulleyBuild',
+    prompt: 'وزنهٔ کفهٔ ۲ را طوری تنظیم کن که چهارچرخه ثابت بماند.',
+    hints: [
+      'وزنهٔ کفهٔ ۱ (راست) روی ۳۰۰ گرم است.',
+      'برای ثابت ماندن، دو کفه باید وزن برابر داشته باشند.'
+    ],
+    solutionText: '۳۰۰ گرم در کفهٔ ۲ تا با کفهٔ ۱ برابر شود و نیروها خنثی شوند.',
+    solutionVal: 300,
+    check(g) {
+      if (g === 300) return { ok: true, dir: 0, equal: true, msg: 'دو نیروی برابر ۳۰۰ گرمی هم را خنثی کردند و چهارچرخه ثابت ماند.' };
+      if (g < 300) return { ok: false, dir: 1, equal: false, msg: 'کفهٔ ۱ (۳۰۰ گرم) سنگین‌تر است و چهارچرخه به راست رفت. وزنهٔ کفهٔ ۲ را بیشتر کن.' };
+      return { ok: false, dir: -1, equal: false, msg: 'کفهٔ ۲ سنگین‌تر شد و چهارچرخه به چپ رفت. وزنهٔ کفهٔ ۲ را کمتر کن.' };
+    }
+  }
+];
+
+/* ===== State & Sync ===== */
+const freshItems = () => QUESTIONS.map(() => ({ status: 'new', attempts: 0, hints: 0, firstTry: false, val: null }));
+let state = { id: null, name: '', done: false, idx: 0, items: freshItems() };
+let drawer = null;
+let selectedMatchLeft = null;
+let simCrate = 'idle';
+let simPulley = { dir: 0, equal: false };
+let streak = 0;
+let syncTimer = null;
+let syncState = 'idle';
+let view = 'login';
+
+const persist = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} };
+
+function stats() {
+  let solved = 0, firstTry = 0, hints = 0;
+  const parts = [];
+  state.items.forEach((it, i) => {
+    hints += it.hints;
+    if (it.status === 'solved') {
+      solved++;
+      if (it.firstTry) firstTry++;
+      parts.push(`س${fa(i + 1)}:✓${fa(it.attempts)}${it.hints ? `(ر${fa(it.hints)})` : ''}`);
+    } else if (it.status === 'revealed') parts.push(`س${fa(i + 1)}:حل‌دید`);
+    else if (it.status === 'retry') parts.push(`س${fa(i + 1)}:تلاش${fa(it.attempts)}`);
+    else parts.push(`س${fa(i + 1)}:−`);
+  });
+  return { solved, firstTry, hints, summary: parts.join(' | ') };
+}
+
+function updateSyncUI() {
+  const dot = $('sync-dot'), txt = $('sheet-sync');
+  dot.className = 'sync-dot'; txt.className = 'sheet-sync';
+  const map = {
+    idle: ['', CONFIG.URL ? 'آمادهٔ ذخیره' : 'ذخیرهٔ محلی'],
+    saving: ['saving', 'در حال ذخیره…'],
+    ok: ['ok', 'ذخیره شد ✓'],
+    err: ['err', 'خطا در اتصال']
+  };
+  const [cls, lbl] = map[syncState] || map.idle;
+  if (cls) { dot.classList.add(cls); txt.classList.add(cls); }
+  dot.setAttribute('aria-label', lbl);
+  txt.textContent = lbl;
+}
+
+async function sendToSheet(mode) {
+  if (!state.id || !CONFIG.URL) return false;
+  const st = stats();
+  const payload = {
+    id: state.id, name: state.name, status: mode,
+    progress: `${st.solved} از ${QUESTIONS.length}`,
+    solved: st.solved, firstTry: st.firstTry, hints: st.hints, summary: st.summary
+  };
+  syncState = 'saving'; updateSyncUI();
+  const opts = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) };
+  try {
+    const r = await fetch(CONFIG.URL, opts);
+    if ((await r.text()).trim() === 'ok') { syncState = 'ok'; updateSyncUI(); return true; }
+    throw 0;
+  } catch (e) {
+    try {
+      await fetch(CONFIG.URL, { ...opts, mode: 'no-cors' });
+      syncState = 'ok'; updateSyncUI(); return true;
+    } catch (e2) {
+      syncState = 'err'; updateSyncUI(); return false;
+    }
+  }
+}
+
+function queueSync() {
+  persist();
+  if (state.done) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => sendToSheet('progress'), 650);
+}
+
+/* ===== Helpers ===== */
+function ensureVal(q, it) {
+  if (q.type === 'pushpull' || q.type === 'match') {
+    if (!it.val || typeof it.val !== 'object') it.val = {};
+  } else if (q.type === 'pulleyBuild') {
+    if (typeof it.val !== 'number') it.val = 0;
+  }
+  return it.val;
+}
+
+function canCheckQuestion(q, it) {
+  const v = ensureVal(q, it);
+  if (q.type === 'mcq' || q.type === 'crate' || q.type === 'pulleyPredict') return !!v;
+  if (q.type === 'pushpull') return q.rows.every(r => !!v[r.id]);
+  if (q.type === 'match') return q.left.every(l => !!v[l.id]);
+  if (q.type === 'pulleyBuild') return true;
+  return false;
+}
+
+/* ===== Render Question ===== */
+function renderStage(q, it) {
+  const locked = it.status === 'solved' || it.status === 'revealed';
+  const v = ensureVal(q, it);
+
+  if (q.type === 'mcq') {
+    return `<div class="choices${q.cols === 2 ? ' cols-2' : ''}" role="radiogroup">
+      ${q.choices.map(ch => {
+        const sel = v === ch.id;
+        const cls = ['choice'];
+        if (sel && locked) cls.push('ok');
+        else if (sel && it.status === 'retry' && drawer) cls.push('bad');
+        else if (sel) cls.push('sel');
+        return `<button type="button" class="${cls.join(' ')}" data-choice="${ch.id}" ${locked ? 'disabled' : ''}>${ch.label}</button>`;
+      }).join('')}
+    </div>`;
+  }
+
+  if (q.type === 'pushpull') {
+    return `<div class="pp-list">
+      ${q.rows.map(r => {
+        const picked = v[r.id] || '';
+        const rowCls = ['pp-row'];
+        if (locked) rowCls.push('ok');
+        else if (drawer && it.status === 'retry' && picked !== r.ans) rowCls.push('bad');
+        return `<div class="${rowCls.join(' ')}">
+          <div class="pp-label">${IC[r.icon]}<span>${r.label}</span></div>
+          <div class="pp-toggles">
+            <button type="button" class="pp-btn${picked === 'push' ? ' sel-push' : ''}" data-pp="${r.id}:push" ${locked ? 'disabled' : ''}>${IC.arrowL}<span>هل دادن</span></button>
+            <button type="button" class="pp-btn${picked === 'pull' ? ' sel-pull' : ''}" data-pp="${r.id}:pull" ${locked ? 'disabled' : ''}>${IC.arrowR}<span>کشیدن</span></button>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  if (q.type === 'match') {
+    const pairIdx = {};
+    q.left.forEach((l, i) => { if (v[l.id]) pairIdx[l.id] = i; });
+    return `<div class="match-grid">
+      <div class="match-col">
+        ${q.left.map((l, i) => {
+          const isLinked = !!v[l.id];
+          const cls = ['m-btn'];
+          if (selectedMatchLeft === l.id) cls.push('active');
+          else if (drawer && it.status === 'retry' && isLinked && v[l.id] !== q.ans[l.id]) cls.push('bad');
+          else if (isLinked) cls.push(`pair-${i}`);
+          return `<button type="button" class="${cls.join(' ')}" data-ml="${l.id}" ${locked ? 'disabled' : ''}>
+            <span>${l.label}</span>
+            ${isLinked ? `<span class="m-badge b${i}">${fa(i + 1)}</span>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+      <div class="match-col">
+        ${q.right.map(r => {
+          const linkedLeft = q.left.find(l => v[l.id] === r.id);
+          const idx = linkedLeft ? q.left.findIndex(l => l.id === linkedLeft.id) : -1;
+          const cls = ['m-btn', 'right-col'];
+          if (drawer && it.status === 'retry' && linkedLeft && v[linkedLeft.id] !== q.ans[linkedLeft.id]) cls.push('bad');
+          else if (idx >= 0) cls.push(`pair-${idx}`);
+          return `<button type="button" class="${cls.join(' ')}" data-mr="${r.id}" ${locked ? 'disabled' : ''}>
+            <span>${r.label}</span>
+            ${idx >= 0 ? `<span class="m-badge b${idx}">${fa(idx + 1)}</span>` : ''}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>`;
+  }
+
+  if (q.type === 'crate') {
+    return `<div class="visual-stage">${renderCrateLab(v || '', simCrate)}</div>
+      <div class="choices cols-2">
+        <button type="button" class="choice${v === 'same' ? (locked ? ' ok' : ' sel') : ''}" data-choice="same" ${locked ? 'disabled' : ''}>هم‌جهت (کنار نفر اول)</button>
+        <button type="button" class="choice${v === 'opp' ? (drawer && it.status === 'retry' ? ' bad' : ' sel') : ''}" data-choice="opp" ${locked ? 'disabled' : ''}>طرف مقابل (خلاف جهت)</button>
+      </div>`;
+  }
+
+  if (q.type === 'pulleyPredict') {
+    const dir = locked ? -1 : simPulley.dir;
+    return `<div class="visual-stage">${renderPulleyLab({ rightG: 200, leftG: 400, moveDir: dir, showEqual: false })}</div>
+      <div class="choices cols-3">
+        <button type="button" class="choice${v === 'right' ? (drawer && it.status === 'retry' ? ' bad' : ' sel') : ''}" data-choice="right" ${locked ? 'disabled' : ''}>به راست<br>(کفهٔ ۱)</button>
+        <button type="button" class="choice${v === 'still' ? (drawer && it.status === 'retry' ? ' bad' : ' sel') : ''}" data-choice="still" ${locked ? 'disabled' : ''}>ثابت<br>می‌ماند</button>
+        <button type="button" class="choice${v === 'left' ? (locked ? ' ok' : ' sel') : ''}" data-choice="left" ${locked ? 'disabled' : ''}>به چپ<br>(کفهٔ ۲)</button>
+      </div>`;
+  }
+
+  if (q.type === 'pulleyBuild') {
+    const g = typeof v === 'number' ? v : 0;
+    const eq = locked || simPulley.equal;
+    const dir = locked ? 0 : simPulley.dir;
+    return `<div class="visual-stage">${renderPulleyLab({ rightG: 300, leftG: g, moveDir: dir, showEqual: eq })}</div>
+      <div class="wt-bar">
+        <button type="button" class="wt-btn plus" data-wt="100" ${(locked || g >= 500) ? 'disabled' : ''}>+ ۱۰۰ گرم</button>
+        <div class="wt-pill">${fa(g)} گرم</div>
+        <button type="button" class="wt-btn minus" data-wt="-100" ${(locked || g <= 0) ? 'disabled' : ''}>− ۱۰۰ گرم</button>
+      </div>`;
+  }
+  return '';
+}
+
+function renderDrawer(q, it) {
+  const dr = $('drawer');
+  if (!drawer) { dr.className = 'drawer'; return; }
+  const isLast = state.idx === QUESTIONS.length - 1;
+  const locked = it.status === 'solved' || it.status === 'revealed';
+  dr.className = `drawer open ${drawer.kind}`;
+  $('drawer-ic').innerHTML = drawer.kind === 'ok' ? IC.check : (drawer.kind === 'rev' ? IC.info : IC.x);
+  $('drawer-title').textContent = drawer.title;
+  $('drawer-msg').textContent = drawer.msg;
+  $('btn-reveal').classList.toggle('hidden', locked || it.attempts < 2);
+  const cta = $('drawer-cta');
+  cta.className = 'btn3d';
+  if (locked) {
+    cta.textContent = isLast ? 'دیدن نتیجه' : 'ادامه';
+    if (drawer.kind === 'rev') cta.classList.add('teal');
+  } else {
+    cta.textContent = 'دوباره امتحان کن';
+    cta.classList.add(drawer.kind === 'bad' ? 'red' : 'amber');
+  }
+}
+
+function renderPractice() {
+  view = 'practice';
+  $('view-login').classList.add('hidden');
+  $('view-summary').classList.add('hidden');
+  $('view-practice').classList.remove('hidden');
+
+  const q = QUESTIONS[state.idx];
+  const it = state.items[state.idx];
+  const locked = it.status === 'solved' || it.status === 'revealed';
+  const doneCount = state.items.filter(x => x.status === 'solved' || x.status === 'revealed').length;
+
+  $('prog-fill').style.width = `${Math.round((doneCount / QUESTIONS.length) * 100)}%`;
+  $('prog-bar').setAttribute('aria-valuenow', String(doneCount));
+  updateSyncUI();
+
+  $('btn-sound').classList.toggle('muted', Sound.isMuted());
+  $('sound-ic').innerHTML = Sound.isMuted() ? IC.volOff : IC.volOn;
+
+  const hintBtn = $('btn-hint');
+  hintBtn.disabled = locked || it.hints >= q.hints.length;
+  hintBtn.classList.toggle('hint-on', !locked && it.hints > 0);
+  hintBtn.classList.toggle('hint-pulse', !locked && it.status === 'retry' && it.hints === 0);
+
+  $('q-title').innerHTML = q.prompt;
+
+  const vs = $('visual-stage');
+  if (q.visual) { vs.classList.remove('hidden'); vs.innerHTML = q.visual(); }
+  else { vs.classList.add('hidden'); vs.innerHTML = ''; }
+
+  const hasBig = !!q.visual || q.type === 'crate' || q.type === 'pulleyPredict' || q.type === 'pulleyBuild' || q.type === 'pushpull';
+  $('canvas').classList.toggle('top-align', hasBig);
+  $('canvas').classList.toggle('pad-drawer', !!drawer);
+  $('answer-stage').innerHTML = renderStage(q, it);
+
+  const ha = $('hints-area');
+  if (it.hints > 0) {
+    ha.classList.remove('hidden');
+    ha.innerHTML = q.hints.slice(0, it.hints).map(h => `<div class="hint-chip">${IC.bulb}<span>${h}</span></div>`).join('');
+  } else {
+    ha.classList.add('hidden'); ha.innerHTML = '';
+  }
+
+  $('bottom-dock').classList.toggle('hidden', !!drawer || locked);
+  $('btn-check').disabled = !canCheckQuestion(q, it);
+  renderDrawer(q, it);
+}
+
+function goToQuestion(i) {
+  if (i < 0 || i >= QUESTIONS.length) return;
+  state.idx = i;
+  selectedMatchLeft = null;
+  const q = QUESTIONS[i], it = state.items[i];
+  simCrate = (q.type === 'crate' && (it.status === 'solved' || it.status === 'revealed')) ? 'move-left' : 'idle';
+  simPulley = (q.type === 'pulleyPredict' && (it.status === 'solved' || it.status === 'revealed'))
+    ? { dir: -1, equal: false }
+    : (q.type === 'pulleyBuild' && (it.status === 'solved' || it.status === 'revealed'))
+      ? { dir: 0, equal: true }
+      : { dir: 0, equal: false };
+  if (it.status === 'solved') drawer = { kind: 'ok', title: 'حل‌شده ✓', msg: q.solutionText };
+  else if (it.status === 'revealed') drawer = { kind: 'rev', title: 'راه‌حل', msg: q.solutionText };
+  else drawer = null;
+  persist();
+  renderPractice();
+  window.scrollTo(0, 0);
+}
+
+/* ===== Checking & Labs ===== */
+function checkCurrent() {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed' || !canCheckQuestion(q, it)) return;
+  const v = ensureVal(q, it);
+  const res = q.check(v);
+  it.attempts++;
+
+  if (q.type === 'crate') simCrate = res.sim || 'idle';
+  if (q.type === 'pulleyPredict' || q.type === 'pulleyBuild') simPulley = { dir: res.dir || 0, equal: !!res.equal };
+
+  if (res.ok) {
+    streak++;
+    it.status = 'solved';
+    it.firstTry = it.attempts === 1;
+    if (q.type === 'crate' || q.type === 'pulleyPredict') Sound.slide();
+    Sound.correct(streak);
+    Haptics.correct($('answer-stage'));
+    drawer = { kind: 'ok', title: it.firstTry ? (streak >= 3 ? 'عالی پشت سر هم!' : 'آفرین!') : 'درست شد!', msg: res.msg };
+  } else {
+    streak = 0;
+    it.status = 'retry';
+    if (q.type === 'pulleyPredict' || (q.type === 'pulleyBuild' && res.dir !== 0)) Sound.slide();
+    Sound.wrong();
+    Haptics.wrong($('answer-stage'));
+    drawer = { kind: it.attempts >= 2 ? 'bad' : 'warn', title: 'دوباره تلاش کن', msg: res.msg };
+  }
+  queueSync();
+  renderPractice();
+}
+
+function revealSolution() {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  it.status = 'revealed';
+  it.val = JSON.parse(JSON.stringify(q.solutionVal));
+  if (q.type === 'crate') simCrate = 'move-left';
+  if (q.type === 'pulleyPredict') simPulley = { dir: -1, equal: false };
+  if (q.type === 'pulleyBuild') simPulley = { dir: 0, equal: true };
+  streak = 0;
+  Sound.hint();
+  drawer = { kind: 'rev', title: 'راه‌حل', msg: q.solutionText };
+  queueSync();
+  renderPractice();
+}
+
+/* ===== Map & Summary ===== */
+function openMap() {
+  Sound.tap(); Haptics.tap();
+  $('sheet-name').textContent = state.name;
+  updateSyncUI();
+  $('map-grid').innerHTML = QUESTIONS.map((q, i) => {
+    const it = state.items[i];
+    const cls = ['tile'];
+    if (i === state.idx) cls.push('cur');
+    if (it.status === 'solved') cls.push(it.firstTry ? 'ok1' : 'ok2');
+    else if (it.status === 'revealed') cls.push('rev');
+    else if (it.status === 'retry') cls.push('retry');
+    return `<button type="button" class="${cls.join(' ')}" data-jump="${i}" aria-label="سؤال ${fa(i + 1)}">${fa(i + 1)}</button>`;
+  }).join('');
+  $('map-modal').classList.remove('hidden');
+}
+
+const closeMap = () => $('map-modal').classList.add('hidden');
+
+function requestFinish() {
+  closeMap();
+  const pending = state.items.filter(x => x.status !== 'solved' && x.status !== 'revealed').length;
+  if (pending > 0 && !state.done) {
+    if (!confirm(`${fa(pending)} سؤال باقی مانده. کاربرگ تمام شود؟`)) return;
+  }
+  finishPractice();
+}
+
+async function finishPractice() {
+  clearTimeout(syncTimer);
+  state.done = true;
+  drawer = null;
+  persist();
+  Sound.complete();
+  Haptics.complete();
+  renderSummary(false);
+  const ok = await sendToSheet('done');
+  renderSummary(true, ok);
+}
+
+function renderSummary(sentTried, sentOk) {
+  view = 'summary';
+  $('view-login').classList.add('hidden');
+  $('view-practice').classList.add('hidden');
+  const box = $('view-summary');
+  box.classList.remove('hidden');
+
+  const st = stats();
+  const review = QUESTIONS.map((q, i) => {
+    const it = state.items[i];
+    if (it.status === 'solved' && it.firstTry && it.hints === 0) return '';
+    return `<button type="button" class="rev-chip" data-review="${i}">${fa(i + 1)}</button>`;
+  }).filter(Boolean).join('');
+
+  const syncTxt = !CONFIG.URL ? 'روی این دستگاه ذخیره شد'
+    : !sentTried ? 'در حال ثبت گزارش…'
+    : sentOk ? 'برای معلم ثبت شد ✓'
+    : 'ثبت نشد — اینترنت را بررسی کن';
+
+  box.innerHTML = `
+    <div class="sum-badge">${IC.trophy}</div>
+    <h1>خسته نباشی ${state.name}!</h1>
+    <div class="sum-sync${CONFIG.URL && sentTried && !sentOk ? ' err' : ''}">${syncTxt}</div>
+    <div class="sum-stats">
+      <div class="s-box"><div class="s-val green">${fa(st.solved)}/${fa(QUESTIONS.length)}</div><div class="s-lbl">درست</div></div>
+      <div class="s-box"><div class="s-val">${fa(st.firstTry)}</div><div class="s-lbl">تلاش اول</div></div>
+      <div class="s-box"><div class="s-val">${fa(st.hints)}</div><div class="s-lbl">راهنمایی</div></div>
+    </div>
+    ${review ? `<div class="rev-list"><div class="rev-title">برای مرور</div><div class="rev-chips">${review}</div></div>` : ''}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${CONFIG.URL && sentTried && !sentOk ? `<button type="button" class="btn3d" id="btn-resend">ارسال دوباره</button>` : ''}
+      <button type="button" class="btn3d teal" id="btn-review-all">مرور کاربرگ</button>
+      <button type="button" class="sheet-link" id="btn-new-student">دانش‌آموز جدید</button>
+    </div>
+  `;
+  const rs = $('btn-resend'); if (rs) rs.onclick = finishPractice;
+  $('btn-review-all').onclick = () => goToQuestion(0);
+  $('btn-new-student').onclick = confirmSwitch;
+  box.querySelectorAll('[data-review]').forEach(b => { b.onclick = () => goToQuestion(+b.dataset.review); });
+}
+
+function confirmSwitch() {
+  if (confirm('اطلاعات این دانش‌آموز پاک شود؟')) {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    location.href = location.pathname;
+  }
+}
+
+/* ===== Events ===== */
+document.addEventListener('pointerdown', Sound.unlock, { passive: true });
+document.addEventListener('keydown', Sound.unlock, { passive: true });
+
+$('btn-start').onclick = () => {
+  const nm = $('nm').value.trim();
+  if (nm.length < 2) {
+    Sound.wrong(); Haptics.wrong($('nm'));
+    $('login-err').textContent = 'نامت را بنویس';
+    $('nm').focus();
+    return;
+  }
+  Sound.tap(); Haptics.tap();
+  state = {
+    id: 'n6-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+    name: nm, done: false, idx: 0, items: freshItems()
+  };
+  streak = 0; drawer = null; selectedMatchLeft = null; simCrate = 'idle'; simPulley = { dir: 0, equal: false };
+  persist();
+  renderPractice();
+  sendToSheet('progress');
+};
+$('nm').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-start').click(); });
+
+$('btn-map').onclick = openMap;
+$('btn-close-map').onclick = closeMap;
+$('btn-finish-map').onclick = requestFinish;
+$('btn-switch-map').onclick = confirmSwitch;
+$('map-modal').addEventListener('click', e => { if (e.target.id === 'map-modal') closeMap(); });
+$('map-grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-jump]');
+  if (!b) return;
+  Sound.tap(); Haptics.tap();
+  closeMap();
+  goToQuestion(+b.dataset.jump);
+});
+
+$('btn-sound').onclick = () => { Sound.toggle(); Haptics.tap(); renderPractice(); };
+$('btn-hint').onclick = () => {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed' || it.hints >= q.hints.length) return;
+  it.hints++; Sound.hint(); Haptics.tap(); queueSync(); renderPractice();
+};
+
+$('btn-check').onclick = checkCurrent;
+$('btn-reveal').onclick = revealSolution;
+$('drawer-cta').onclick = () => {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  Sound.tap(); Haptics.tap();
+  if (it.status === 'solved' || it.status === 'revealed') {
+    if (state.idx === QUESTIONS.length - 1) requestFinish();
+    else goToQuestion(state.idx + 1);
+  } else {
+    drawer = null;
+    if (q.type === 'crate') simCrate = 'idle';
+    if (q.type === 'pulleyPredict' || q.type === 'pulleyBuild') simPulley = { dir: 0, equal: false };
+    renderPractice();
+  }
+};
+
+$('answer-stage').addEventListener('click', e => {
+  const q = QUESTIONS[state.idx], it = state.items[state.idx];
+  if (it.status === 'solved' || it.status === 'revealed' || drawer) return;
+  const v = ensureVal(q, it);
+
+  const ch = e.target.closest('[data-choice]');
+  if (ch) {
+    Sound.tap(); Haptics.tap();
+    it.val = ch.dataset.choice;
+    if (q.type === 'crate') simCrate = 'idle';
+    if (q.type === 'pulleyPredict') simPulley = { dir: 0, equal: false };
+    persist(); renderPractice(); return;
+  }
+
+  const pp = e.target.closest('[data-pp]');
+  if (pp) {
+    const [rid, side] = pp.dataset.pp.split(':');
+    Sound.tap(); Haptics.tap();
+    v[rid] = side;
+    persist(); renderPractice(); return;
+  }
+
+  const ml = e.target.closest('[data-ml]');
+  if (ml) {
+    const lid = ml.dataset.ml;
+    Sound.tap(); Haptics.tap();
+    if (v[lid]) { delete v[lid]; selectedMatchLeft = lid; }
+    else selectedMatchLeft = (selectedMatchLeft === lid) ? null : lid;
+    persist(); renderPractice(); return;
+  }
+
+  const mr = e.target.closest('[data-mr]');
+  if (mr) {
+    const rid = mr.dataset.mr;
+    Sound.tap(); Haptics.tap();
+    const existingLeft = q.left.find(l => v[l.id] === rid);
+    if (!selectedMatchLeft) {
+      if (existingLeft) { delete v[existingLeft.id]; persist(); renderPractice(); }
+      return;
+    }
+    if (existingLeft) delete v[existingLeft.id];
+    v[selectedMatchLeft] = rid;
+    selectedMatchLeft = null;
+    persist(); renderPractice(); return;
+  }
+
+  const wt = e.target.closest('[data-wt]');
+  if (wt && !wt.disabled) {
+    const delta = +wt.dataset.wt;
+    const next = Math.max(0, Math.min(500, (typeof v === 'number' ? v : 0) + delta));
+    it.val = next;
+    simPulley = { dir: 0, equal: false };
+    Sound.weight(delta > 0); Haptics.tap();
+    persist(); renderPractice();
+  }
+});
+
+function resetToLogin() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  state = { id: null, name: '', done: false, idx: 0, items: freshItems() };
+  drawer = null; selectedMatchLeft = null; simCrate = 'idle'; simPulley = { dir: 0, equal: false }; streak = 0; view = 'login';
+  $('nm').value = ''; $('login-err').textContent = '';
+  $('view-practice').classList.add('hidden');
+  $('view-summary').classList.add('hidden');
+  $('view-login').classList.remove('hidden');
+}
+
+window.addEventListener('hashchange', () => { if (location.hash === '#reset') resetToLogin(); });
+
+(function init() {
+  if (location.hash === '#reset') { resetToLogin(); return; }
+  let sv = null;
+  try { sv = JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch (e) {}
+  if (!sv || !sv.id || !Array.isArray(sv.items) || sv.items.length !== QUESTIONS.length) return;
+  state = sv;
+  if (state.done) renderSummary(true, true);
+  else goToQuestion(state.idx || 0);
+})();
+</script>
+</body>
+</html>
